@@ -581,3 +581,14 @@ show_startup_tips false
 // typically work best. Set to 0 to use the number of (physical) CPU cores.
 // Note: This only applies to web clients at the moment.
 // client_async_worker_tasks 4
+terminal {
+    font "Lilex"
+    font_bold "Lilex"
+    font_italic "Lilex"
+    font_bold_italic "Lilex"
+    cursor_style "bar"
+    cursor_blink true
+    startup_mode "maximized"
+    allow_remote_clipboard_read true
+    hide_pointer_while_typing true
+}
