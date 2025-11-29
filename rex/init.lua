@@ -35,3 +35,28 @@ rex.action{
 }
 
 rex.bind("alt+cmd+f", "new_floating_terminal")
+
+-- tuicr pr <url>
+rex.set("resume.trust.tuicr_pr", {
+  command = { "tuicr", "pr", rex.match.name },
+  dir = "~/code",
+})
+
+-- tuicr, and tuicr -r <revisions>
+rex.set("resume.trust.tuicr", {
+  command = { "tuicr" },
+  dir = "~/code",
+  flags = { ["-r"] = { "keep", values = 1 } },
+})
+
+-- discobox console
+rex.set("resume.trust.discobox_console", {
+  command = { "discobox", "console" },
+  dir = "~/code",
+})
+
+-- discobox
+rex.set("resume.trust.discobox", {
+  command = { "discobox" },
+  dir = "~/code",
+})
