@@ -23,7 +23,7 @@ input_mode "vim"
 
 gutter_line_numbers_mode "absolute"
 # default value: null
-# value type: one of "only_current", "multiples_of_five", "multiples_of_ten", "absolute", "relative", "none" or null
+# value type: one of "absolute", "relative", "only_current", "multiples_of_five", "multiples_of_ten", "none" or null
 
 # gutter_line_numbers_style "ascii"
 # value type: one of "ascii", "digital", "subscript", "superscript"
@@ -61,11 +61,17 @@ gutter_line_numbers_mode "absolute"
 # terminal_reflow_on_resize true
 # value type: true or false
 
+# terminal_overdraw_grid "always"
+# value type: one of "always", "scrollback", "none"
+
 # terminal_input_delay_ms 3
 # value type: positive integer up to 65535
 
 # terminal_on_exit "hold_on_error"
 # value type: one of "hold_on_error", "close", "hold"
+
+# terminal_macos_login_shell "login"
+# value type: one of "login", "argv0", "none"
 
 # terminal_focus_after_send true
 # value type: true or false
@@ -76,7 +82,28 @@ gutter_line_numbers_mode "absolute"
 # terminal_send_on_smart_insert_line_before true
 # value type: true or false
 
+# terminal_prompt_click_to_move true
+# value type: true or false
+
+# terminal_prompt_click_implicit_line true
+# value type: true or false
+
+# terminal_selection_clear_on_typing true
+# value type: true or false
+
 # terminal_read_wt_profiles true
+# value type: true or false
+
+# terminal_full_window false
+# value type: true or false
+
+# conpty_download_ask true
+# value type: true or false
+
+# confirm_quit_gui true
+# value type: true or false
+
+# confirm_quit_tui true
 # value type: true or false
 
 # task_runner "terminal"
@@ -90,6 +117,9 @@ task_terminal_on_exit "hold_on_error"
 # value type: true or false
 
 # enable_osc52_primary_selection true
+# value type: true or false
+
+# emulate_primary_selection true
 # value type: true or false
 
 # enable_modal_dim true
@@ -113,8 +143,8 @@ task_terminal_on_exit "hold_on_error"
 # whitespace_mode "indent"
 # value type: one of "indent", "leading", "eol", "tabs", "external", "visible", "full", "none"
 
-# inline_diagnostics true
-# value type: true or false
+# inline_diagnostics "all"
+# value type: one of "none", "undercurl", "indicator", "text", "all"
 
 # inline_diagnostics_alignment "right"
 # value type: one of "left", "right"
@@ -130,13 +160,25 @@ inline_vcs_blame_alignment "left"
 # inline_vcs_blame_age "short"
 # value type: one of "short", "long"
 
+# inline_vcs_diff "words"
+# value type: one of "none", "words"
+
+# inline_vcs_diff_show_deletions true
+# value type: true or false
+
 # animation_min_lag 0
 # value type: positive integer
 
-# animation_max_lag 50
+# animation_max_lag 300
 # value type: positive integer
 
-# hover_time_ms 500
+# scroll_motion "pixels"
+# value type: one of "pixels", "cells"
+
+# scroll_animation_curve "ease_out_cubic"
+# value type: one of "linear", "ease_out_quad", "ease_out_cubic", "ease_in_out_cubic"
+
+# hover_time_ms 150
 # value type: positive integer
 
 # hover_info_mode "box"
@@ -151,12 +193,24 @@ inline_vcs_blame_alignment "left"
 # code_action_indicator_mode "quickfix_on_line"
 # value type: one of "any", "quickfix_on_line", "none"
 
-# idle_commands null
+# idle_commands ["markdown_preview_sync"]
+# value type: list of quoted strings or null
+
+# on_disk_change_commands ["markdown_preview_sync_disk"]
 # value type: list of quoted strings or null
 
 enable_format_on_save true
 # default value: false
 # value type: true or false
+
+# enable_editorconfig true
+# value type: true or false
+
+# trim_trailing_whitespace_on_save false
+# value type: true or false
+
+# final_newline_on_save "keep"
+# value type: one of "keep", "insert", "remove"
 
 # restore_last_cursor_position true
 # value type: true or false
@@ -182,6 +236,9 @@ enable_format_on_save true
 # limit_auto_save_file_types null
 # value type: list of quoted strings or null
 
+# new_file_default_file_type null
+# value type: quoted string or null
+
 # enable_prefix_keyhints true
 # value type: true or false
 
@@ -193,6 +250,9 @@ enable_format_on_save true
 
 # enable_panel_keyhints false
 # value type: true or false
+
+# keyhints_details "auto"
+# value type: one of "auto", "shown", "hidden"
 
 # enable_auto_find true
 # value type: true or false
@@ -246,8 +306,14 @@ tab_width 4
 # top_bar "tabs"
 # value type: quoted string
 
+# top_bar_enabled true
+# value type: true or false
+
 # bottom_bar "mode file log selection diagnostics keybind branch lsp linenumber clock spacer"
 # value type: quoted string
+
+# bottom_bar_enabled true
+# value type: true or false
 
 # show_bottom_bar_grip true
 # value type: true or false
@@ -270,14 +336,41 @@ tab_width 4
 # scrollbar_auto_hide true
 # value type: true or false
 
+# scrollbar_marks false
+# value type: true or false
+
+# scrollbar_overlay_hide_delay 1000
+# value type: positive integer
+
 # scroll_step_vertical 3
 # value type: positive integer
 
 # scroll_step_horizontal 5
 # value type: positive integer
 
+# scroll_pixels_per_step 40
+# value type: positive integer
+
+# scroll_delta_multiplier 4.00
+# value type: fractional number
+
 # scroll_cursor_min_border_distance 5
 # value type: positive integer
+
+# mouse_click_jump "super"
+# value type: one of "none", "shift", "alt", "ctrl", "super"
+
+# mouse_click_alternate "alt"
+# value type: one of "none", "shift", "alt", "ctrl", "super"
+
+# mouse_hover "super"
+# value type: one of "none", "shift", "alt", "ctrl", "super", "always"
+
+# mouse_scroll_fast "alt"
+# value type: one of "none", "shift", "alt", "ctrl", "super"
+
+# mouse_scroll_alternate "shift"
+# value type: one of "none", "shift", "alt", "ctrl", "super"
 
 # start_debugger_on_crash false
 # value type: true or false
@@ -306,10 +399,17 @@ tab_width 4
 # menu_style "compact"
 # value type: one of "bars_top_bottom", "bars_left_right", "bar_left", "bar_right", "thick_boxed", "extra_thick_boxed", "dotted_boxed", "rounded_boxed", "double_boxed", "single_double_top_bottom_boxed", "single_double_left_right_boxed", "boxed", "bar_left_spacious", "bar_right_spacious", "spacious", "compact"
 
+# dialog_style "thick_boxed"
 # value type: one of "bars_top_bottom", "bars_left_right", "bar_left", "bar_right", "thick_boxed", "extra_thick_boxed", "dotted_boxed", "rounded_boxed", "double_boxed", "single_double_top_bottom_boxed", "single_double_left_right_boxed", "boxed", "bar_left_spacious", "bar_right_spacious", "spacious", "compact"
 
 # panel_style "compact"
 # value type: one of "bars_top_bottom", "bars_left_right", "bar_left", "bar_right", "thick_boxed", "extra_thick_boxed", "dotted_boxed", "rounded_boxed", "double_boxed", "single_double_top_bottom_boxed", "single_double_left_right_boxed", "boxed", "bar_left_spacious", "bar_right_spacious", "spacious", "compact"
+
+# panel_centered_view false
+# value type: true or false
+
+# panel_centered_view_width 110
+# value type: positive integer
 
 # home_style "bars_top_bottom"
 # value type: one of "bars_top_bottom", "bars_left_right", "bar_left", "bar_right", "thick_boxed", "extra_thick_boxed", "dotted_boxed", "rounded_boxed", "double_boxed", "single_double_top_bottom_boxed", "single_double_left_right_boxed", "boxed", "bar_left_spacious", "bar_right_spacious", "spacious", "compact"
@@ -332,14 +432,23 @@ tab_width 4
 # info_box_width_limit 80
 # value type: positive integer
 
-# info_code_overflow "wrap"
-# value type: one of "wrap", "clip"
+# info_box_height_limit 20
+# value type: positive integer
+
+# info_code_overflow "scroll"
+# value type: one of "wrap", "scroll"
+
+# markdown_preview_file_links false
+# value type: true or false
 
 # palette_placement "top_center"
 # value type: one of "top_center", "top_left", "top_right", "bottom_right", "center"
 
 # vcs_status_placement "top_right"
 # value type: one of "top_center", "top_left", "top_right", "bottom_right", "center"
+
+# vcs_status_browse_mode "diff_view"
+# value type: one of "diff_view", "editor"
 
 # palette_opacity 0.75
 # value type: fractional number
@@ -360,7 +469,16 @@ tab_width 4
 # value type: one of "quiet", "verbose"
 
 # keybind_mode "normal"
-# value type: one of "normal", "ignore_alt_text_modifiers"
+# value type: one of "normal", "ignore_alt_text_modifiers", "ignore_alt_text_modifiers_ghostty"
+
+# keybind_os "macos"
+# value type: one of "freestanding", "other", "contiki", "fuchsia", "hermit", "managarm", "haiku", "hurd", "illumos", "linux", "plan9", "rtems", "serenity", "dragonfly", "freebsd", "netbsd", "openbsd", "driverkit", "ios", "maccatalyst", "macos", "tvos", "visionos", "watchos", "windows", "uefi", "3ds", "wiiu", "switch", "gba", "psx", "ps3", "ps4", "ps5", "psp", "vita", "emscripten", "wasi", "amdhsa", "amdpal", "cuda", "mesa3d", "nvcl", "opencl", "opengl", "vulkan", "tios", "ashetos"
+
+# keybind_ui_tui "tui"
+# value type: one of "tui", "gui"
+
+# keybind_ui_gui "gui"
+# value type: one of "tui", "gui"
 
 # dropdown_keybinds "standard"
 # value type: one of "standard", "noninvasive"

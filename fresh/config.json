@@ -150,14 +150,15 @@
   "plugins": {
     "orchestrator": {
       "settings": {
-        "autoOpenDock": "never"
-      }
+        "auto_open_dock": "never"
+      },
+      "enabled": true
     },
     "vi_mode": {
       "settings": {
-        "autoStart": true,
-        "arrowKeys": true,
-        "searchWordUnderCursor": true
+        "arrow_keys": true,
+        "auto_start": true,
+        "search_word_under_cursor": true
       },
       "enabled": true
     },
@@ -206,9 +207,17 @@
         "quotaCooldownMinutes": 1440,
         "debug": false
       }
+    },
+    "fresh-permalink": {
+      "enabled": true
+    },
+    "welcome_screen": {
+      "settings": {
+        "show_on_startup": false
+      }
     }
   },
-  "version": 2,
+  "version": 4,
   "lsp": {
     "markdown": {
       "enabled": true,
