@@ -7,7 +7,7 @@ email = "donnie@thedadams.com"
 [signing]
 backend = "ssh"
 behavior = "own"
-key = "~/.ssh/id_rsa"
+key = "~/.ssh/id_ecdsa_p384"
 
 [templates]
 commit_trailers = '''
