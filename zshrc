@@ -99,9 +99,39 @@ bindkey -s "^[Oo" "/"
 # vi mode
 set -o vi
 
+# Cursor shape and prompt character follow the vi mode:
+# a block and '>' in normal mode (vicmd), a beam and ':' in insert mode.
+# The escape codes are DECSCUSR: '\e[2 q' is a steady block, '\e[6 q' is a steady beam.
+# The prompt character lives in psvar[1], which PROMPT reads through %1v, so the prompt
+# can change without rebuilding PROMPT or turning on PROMPT_SUBST.
+zle-keymap-select() {
+  if [[ $KEYMAP == vicmd ]]; then
+    print -n '\e[2 q'
+    psvar[1]='>'
+  else
+    print -n '\e[6 q'
+    psvar[1]=':'
+  fi
+  zle reset-prompt
+}
+# Every new prompt starts in insert mode, but zle-keymap-select doesn't fire for that, so set the beam
+# and ':' here. Without this, a line accepted in normal mode would leave '>' on the next prompt.
+zle-line-init() {
+  print -n '\e[6 q'
+  psvar[1]=':'
+  zle reset-prompt
+}
+# Switch back to a block before a command runs, so programs that don't set their own cursor don't inherit the beam.
+zle-line-finish() { print -n '\e[2 q' }
+zle -N zle-keymap-select
+zle -N zle-line-init
+zle -N zle-line-finish
+
 # Prompt: the full path with $HOME shown as ~ in bright green (color 10 is the bright variant of green).
-# The trailing ':' replaces '%#', so the prompt no longer turns into '#' when running as root.
-PROMPT='%F{10}%~%f: '
+# The trailing character replaces '%#', so the prompt no longer turns into '#' when running as root.
+# %1v is ':' in insert mode and '>' in normal mode; zle-keymap-select above keeps it in step.
+psvar[1]=':'
+PROMPT='%F{10}%~%f%1v '
 
 # Right prompt: last exit code, how long the last command ran, and the date and time the prompt was drawn.
 # zsh/datetime provides $EPOCHREALTIME, a sub-second clock, so short commands don't all read as 0s.
