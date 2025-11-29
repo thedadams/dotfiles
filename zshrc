@@ -99,6 +99,36 @@ bindkey -s "^[Oo" "/"
 # vi mode
 set -o vi
 
+# Prompt: the full path with $HOME shown as ~ in bright green (color 10 is the bright variant of green).
+# The trailing ':' replaces '%#', so the prompt no longer turns into '#' when running as root.
+PROMPT='%F{10}%~%f: '
+
+# Right prompt: last exit code, how long the last command ran, and the date and time the prompt was drawn.
+# zsh/datetime provides $EPOCHREALTIME, a sub-second clock, so short commands don't all read as 0s.
+zmodload zsh/datetime
+_cmd_timer_start() { _cmd_start=$EPOCHREALTIME }
+_cmd_timer_stop() {
+  local took=''
+  # preexec doesn't run when Enter is pressed on an empty line, so no start time means no command ran
+  # and the duration is left out instead of repeating the previous command's.
+  if [[ -n $_cmd_start ]]; then
+    local -F secs=$(( EPOCHREALTIME - _cmd_start ))
+    local -i whole=secs
+    if (( secs < 60 )); then
+      printf -v took '%.3fs' secs
+    else
+      printf -v took '%dm%02ds' $(( whole / 60 )) $(( whole % 60 ))
+    fi
+    unset _cmd_start
+  fi
+  # %? and %D{...} are expanded when the prompt is drawn, so they stay current without PROMPT_SUBST.
+  # %(?.a.b) picks green when the last exit code is 0 and red otherwise.
+  # The duration carries its own separator so an empty-line prompt doesn't show two in a row.
+  RPROMPT="%(?.%F{green}.%F{red})%?%f | ${took:+$took | }%D{%Y-%m-%d %H:%M:%S}"
+}
+preexec_functions+=(_cmd_timer_start)
+precmd_functions+=(_cmd_timer_stop)
+
 precmd_functions+=(set_win_title)
 
 fpath=($HOME/.nix-profile/share/zsh/site-functions $fpath)
