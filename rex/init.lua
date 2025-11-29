@@ -42,11 +42,15 @@ rex.set("resume.trust.tuicr_pr", {
   dir = "~/code",
 })
 
--- tuicr, and tuicr -r <revisions>
+-- tuicr, with any of -r <revisions> and --file <path>.
+-- --file is repeatable in tuicr; each occurrence takes one value.
 rex.set("resume.trust.tuicr", {
   command = { "tuicr" },
   dir = "~/code",
-  flags = { ["-r"] = { "keep", values = 1 } },
+  flags = {
+    ["-r"] = { "keep", values = 1 },
+    ["--file"] = { "keep", values = 1 },
+  },
 })
 
 -- discobox console
