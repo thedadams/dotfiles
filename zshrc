@@ -98,6 +98,12 @@ bindkey -s "^[Oo" "/"
 
 # vi mode
 set -o vi
+# vi mode binds Backspace and Ctrl-W to vi-* versions that won't delete text from before the
+# point where insert mode was entered (e.g. after moving back in normal mode and pressing `i`).
+# Rebind them to the regular commands so they can delete anything to the left of the cursor.
+bindkey -M viins '^?' backward-delete-char
+bindkey -M viins '^H' backward-delete-char
+bindkey -M viins '^W' backward-kill-word
 
 # Cursor shape and prompt character follow the vi mode:
 # a block and '>' in normal mode (vicmd), a beam and ':' in insert mode.
