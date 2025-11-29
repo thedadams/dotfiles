@@ -64,7 +64,7 @@ fi
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-alias bubu="brew update; brew outdated; brew upgrade"
+alias bubu="brew update; brew outdated; brew upgrade -y"
 alias py="python3"
 alias piip="pip3"
 alias java="java -cp ."
