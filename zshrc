@@ -50,6 +50,10 @@ fi
 
 # ssh
 export SSH_KEY_PATH="~/.ssh/id_ecdsa_p384"
+# Linux: use the systemd user ssh-agent so the key passphrase is asked once per boot
+if [[ -z $SSH_AUTH_SOCK && -S $XDG_RUNTIME_DIR/openssh_agent ]]; then
+  export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/openssh_agent
+fi
 
 # Set personal aliases, overriding those provided by oh-my-zsh libs,
 # plugins, and themes. Aliases can be placed here, though oh-my-zsh
